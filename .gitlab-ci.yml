@@ -3,7 +3,7 @@
 # On the default branch it builds the static linux/amd64 binary and keeps it as a job artifact.
 # No image and no VERSION: releases are the commits (see AGENTS.md).
 include:
-  - project: 'open/gcn/ci-templates'
+  - project: 'open/base/ci-templates'
     file: '/security.yml'
     ref: main
 stages: [security, test, build]
