@@ -32,7 +32,7 @@ custom image, no interpreter, no shared libraries.
 
 This program decides who can log into the XMPP server with a Mastodon password, so it is tested against what would hurt: letting in an account that shouldn't (remote, unconfirmed, unapproved, disabled or suspended), writing anything, answering for another domain, and failing open. What is done today (2026-11-08):
 
-**Every pipeline.** GitLab CI ([`.gitlab-ci.yml`](.gitlab-ci.yml), plus the shared security stage from `open/gcn/ci-templates`, file `security.yml`). The test job runs on every pipeline; the security stage runs on every merge request and every push to `main`; the static binary is built, and kept as a job artifact, only from `main`.
+**Every pipeline.** GitLab CI ([`.gitlab-ci.yml`](.gitlab-ci.yml), plus the shared security stage from `open/base/ci-templates`, file `security.yml`). The test job runs on every pipeline; the security stage runs on every merge request and every push to `main`; the static binary is built, and kept as a job artifact, only from `main`.
 
 - Blocking (the pipeline fails):
   - `go vet`, a `gofmt` check, and the full test suite against a real PostgreSQL 17;
